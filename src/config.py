@@ -5,12 +5,22 @@ class Config:
     # Number of samples processed together in one mini-batch.
     BATCH_SIZE = 32
 
-    # Number of input features expected by the model.
-    INPUT_DIM = 20
     # Number of neurons in hidden layers of the neural network.
     HIDDEN_DIM = 64
     # Number of output values; 1 is used for binary classification.
     OUTPUT_DIM = 1
+
+    # Name of target label column to predict from the CSV.
+    TARGET_COLUMN = "Status"
+    # Optional columns to drop from features (for example row IDs).
+    DROP_COLUMNS = ["ID"]
+
+    # Fraction of samples held out for validation.
+    VAL_SIZE = 0.2
+    # Random seed to make split reproducible.
+    RANDOM_STATE = 42
+    # Use stratified split so class balance is preserved in train/validation.
+    STRATIFY_SPLIT = True
 
     # Learning rate controlling how large each optimization step is.
     LR = 1e-3
@@ -21,3 +31,15 @@ class Config:
 
     # File path where trained model weights will be saved.
     MODEL_PATH = "models/model.pt"
+    # File path where fitted preprocessing pipeline will be saved.
+    PREPROCESSOR_PATH = "models/preprocessor.pkl"
+    # File path where target label mapping metadata will be saved.
+    LABEL_METADATA_PATH = "models/label_metadata.json"
+
+    # Input CSV path for inference mode.
+    INFERENCE_DATA_PATH = "data/Loan_Default.csv"
+    # Output CSV path where predictions will be written.
+    PREDICTIONS_PATH = "models/predictions.csv"
+
+    # Weight decay (L2 regularization) factor to prevent overfitting by penalizing large weights.
+    WEIGHT_DECAY = 1e-5
